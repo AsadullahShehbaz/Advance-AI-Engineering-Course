@@ -2,11 +2,11 @@
 
 # Advance AI Engineering Course
 
-**Production-grade Agentic AI engineering for 2027: LangChain · LangGraph · MCP · Advanced AI**
+**Production-grade Agentic AI engineering for 2027: LangChain · LangGraph · LangSmith · Production AI**
 
 A free, code-first video course series. Every chapter has working code in this repo.
 
-[Website](https://asadullah-ai.vercel.app/) · [Subscribe](https://www.youtube.com/@asadullahai) · [LangChain Course](https://youtu.be/lnarO6wepzU) · [LangGraph Course](https://youtu.be/gHnkiJaKGsw)
+[Website](https://asadullah-ai.vercel.app/) · [Subscribe](https://www.youtube.com/@asadullahai) · [LangChain Course](https://youtu.be/lnarO6wepzU) · [LangGraph Course](https://youtu.be/gHnkiJaKGsw) · [Production AI Course](https://youtu.be/3dUU8t_HcWU)
 
 </div>
 
@@ -14,31 +14,39 @@ A free, code-first video course series. Every chapter has working code in this r
 
 ## Courses in This Repo
 
-| Part 1: LangChain | Part 2: LangGraph |
-|:---:|:---:|
-| [![LangChain Course](https://img.youtube.com/vi/lnarO6wepzU/maxresdefault.jpg)](https://youtu.be/lnarO6wepzU) | [![LangGraph Course](https://img.youtube.com/vi/gHnkiJaKGsw/maxresdefault.jpg)](https://youtu.be/gHnkiJaKGsw) |
-| **Build Production AI Agents with LangChain** | **Agentic AI Full Course: LangGraph & Multi-Agent Systems** |
-| 5.5 hours · 14 chapters | 6 hours · 20 chapters |
-| Agents, RAG, middleware, guardrails, memory, MCP | State, workflows, Agentic RAG, multi-agent systems, production reliability |
-| Code in [`/langchain`](./langchain) | Code in [`/langgraph`](./langgraph) |
-| [▶ Watch](https://youtu.be/lnarO6wepzU) | [▶ Watch](https://youtu.be/gHnkiJaKGsw) |
+| Part 1: LangChain | Part 2: LangGraph | Part 3: Production AI |
+|:---:|:---:|:---:|
+| [![LangChain Course](https://img.youtube.com/vi/lnarO6wepzU/maxresdefault.jpg)](https://youtu.be/lnarO6wepzU) | [![LangGraph Course](https://img.youtube.com/vi/gHnkiJaKGsw/maxresdefault.jpg)](https://youtu.be/gHnkiJaKGsw) | [![Production AI Course](https://img.youtube.com/vi/3dUU8t_HcWU/maxresdefault.jpg)](https://youtu.be/3dUU8t_HcWU) |
+| **Build Production AI Agents with LangChain** | **Agentic AI Full Course: LangGraph & Multi-Agent Systems** | **Production AI Engineering: Secure, Test & Scale AI Agents** |
+| 5.5 hours · 14 chapters | 6 hours · 20 chapters | 5+ hours · 14 chapters |
+| Agents, RAG, middleware, guardrails, memory, MCP | State, workflows, Agentic RAG, multi-agent systems, production reliability | LangSmith, AI security, testing, retries, fallbacks, cost control, monitoring |
+| Code in [`/langchain`](./langchain) | Code in [`/langgraph`](./langgraph) | Code in [`/production`](./production) |
+| [▶ Watch](https://youtu.be/lnarO6wepzU) | [▶ Watch](https://youtu.be/gHnkiJaKGsw) | [▶ Watch](https://youtu.be/3dUU8t_HcWU) |
 
-**Recommended order:** start with LangChain, then move to LangGraph. LangChain covers tools, RAG, middleware, guardrails, memory and MCP. LangGraph then goes deeper into state, workflows and multi-agent systems.
+**Recommended order:** start with LangChain, then LangGraph, then Production AI. LangChain covers tools, RAG, middleware, guardrails, memory and MCP. LangGraph goes deeper into state, workflows and multi-agent systems. Production AI takes those agents from prototype to production: observability, security, testing, reliability, cost control and monitoring.
 
 ## Learning Path
 
 ```text
-Part 1: LangChain  →  Part 2: LangGraph  →  Coming next: MCP · Production Deployment · AI Security
+Part 1: LangChain  →  Part 2: LangGraph  →  Part 3: Production AI  →  Coming next: Advanced MCP · Deployment
 ```
 
 ## Repository Structure
 
 ```text
 Advance-AI-Engineering-Course/
-├── langchain/          # Part 1: code for the LangChain course
-├── langgraph/          # Part 2: code for the LangGraph course
-├── .env.example        # Template for your API keys
-├── requirements.txt    # Python dependencies
+├── langchain/                        # Part 1: code for the LangChain course
+├── langgraph/                        # Part 2: code for the LangGraph course
+├── production/                       # Part 3: code for the Production AI course
+│   ├── 01-langsmith/                 # Observability & tracing
+│   ├── 02-security-patters/          # Prompt injection, PII, LLM guards
+│   ├── 03-testing/                   # Unit, integration, regression, LLM-as-a-Judge
+│   ├── 04-error-handling-and-retry/  # Retries, circuit breaker, fallback chains
+│   ├── 05-cost-optimization/         # Model routing, semantic caching, token budgeting
+│   ├── 06-logging/                   # Structured logging
+│   └── 07-monitoring/                # Latency, errors, token usage
+├── .env.example                      # Template for your API keys
+├── requirements.txt                  # Python dependencies
 └── README.md
 ```
 
@@ -79,11 +87,11 @@ copy .env.example .env
 cp .env.example .env
 ```
 
-Open `.env` and fill in the keys listed there. Never commit your real `.env` file.
+Open `.env` and fill in the keys listed there (the Production course also needs a LangSmith API key). Never commit your real `.env` file.
 
 **5. Follow along**
 
-Open the video, pick a chapter, and run the matching code from `langchain/` or `langgraph/`. Stuck on an error? Leave a comment on the video with your code and the error message.
+Open the video, pick a chapter, and run the matching code from `langchain/`, `langgraph/` or `production/`. Stuck on an error? Leave a comment on the video with your code and the error message.
 
 ---
 
@@ -157,15 +165,46 @@ Start with LangGraph fundamentals and progress to advanced agent architectures, 
 
 ---
 
+## Part 3: Production AI Engineering
+
+Your AI agent works in the demo. Will it survive production? Learn to secure, test and scale production AI agents with LangGraph, LangSmith and ChromaDB: trace and debug LLM apps, defend against prompt injection and PII leaks, test with LLM-as-a-Judge and evaluation datasets, build reliable agents with retries, circuit breakers and fallback chains, control cost with model routing, semantic caching and token budgets, and monitor requests, errors, latency and token usage.
+
+[▶ Watch the full course](https://youtu.be/3dUU8t_HcWU)
+
+<details>
+<summary><b>View all Production AI chapters</b></summary>
+
+<br>
+
+| # | Stage | Chapter | Watch |
+|---|-------|---------|-------|
+| 1 | Observability | Introduction | [00:00:00](https://youtu.be/3dUU8t_HcWU?t=0) |
+| 2 | Observability | What is Observability | [00:01:48](https://youtu.be/3dUU8t_HcWU?t=108) |
+| 3 | Observability | Setup LangSmith | [00:20:19](https://youtu.be/3dUU8t_HcWU?t=1219) |
+| 4 | AI Security | Prompt Injection & PII | [00:30:35](https://youtu.be/3dUU8t_HcWU?t=1835) |
+| 5 | AI Security | Defense in Depth: Input Sanitization, PII Detection & LLM Guard | [00:34:01](https://youtu.be/3dUU8t_HcWU?t=2041) |
+| 6 | AI Security | Production Considerations for LLM Security | [01:18:14](https://youtu.be/3dUU8t_HcWU?t=4694) |
+| 7 | Testing | Testing LLM Apps: Unit, Integration, Regression & LLM-as-a-Judge | [01:22:13](https://youtu.be/3dUU8t_HcWU?t=4933) |
+| 8 | Reliability | Error Handling & Retry Mechanisms | [02:05:17](https://youtu.be/3dUU8t_HcWU?t=7517) |
+| 9 | Reliability | Circuit Breaker Pattern | [02:28:07](https://youtu.be/3dUU8t_HcWU?t=8887) |
+| 10 | Reliability | Fallback Chain for LLMs | [02:41:24](https://youtu.be/3dUU8t_HcWU?t=9684) |
+| 11 | Cost Control | Cost Optimization: Model Routing | [03:05:07](https://youtu.be/3dUU8t_HcWU?t=11107) |
+| 12 | Cost Control | Semantic Caching with ChromaDB | [03:15:51](https://youtu.be/3dUU8t_HcWU?t=11751) |
+| 13 | Cost Control | Token Budgeting | [03:54:34](https://youtu.be/3dUU8t_HcWU?t=14074) |
+| 14 | Monitoring | Monitoring & Logging | [04:07:11](https://youtu.be/3dUU8t_HcWU?t=14831) |
+
+</details>
+
+---
+
 ## Who This Is For
 
-Developers with Python basics who want to move from simple LLM apps to production-grade agents: aspiring AI Engineers, Python developers, Machine Learning Engineers, and Generative AI developers.
+Developers with Python basics who want to move from simple LLM apps to production-grade agents: aspiring AI Engineers, Python developers, Machine Learning Engineers, Generative AI developers, and anyone preparing for AI engineering roles.
 
 ## Coming Next
 
-- MCP (Model Context Protocol)
-- Production deployment
-- AI security
+- Advanced MCP (Model Context Protocol)
+- Deployment
 
 Subscribe to get notified when new parts are released.
 
@@ -181,6 +220,6 @@ Subscribe to get notified when new parts are released.
 
 If this course helps you, **star the repo ⭐, like the videos, and subscribe** for more free, practical AI Engineering, Agentic AI, and MLOps tutorials.
 
-`#LangChain` `#LangGraph` `#AgenticAI` `#AIAgents` `#AIEngineering`
+`#LangChain` `#LangGraph` `#LangSmith` `#AgenticAI` `#AIAgents` `#AIEngineering` `#LLMOps`
 
 </div>
