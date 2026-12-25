@@ -1,0 +1,26 @@
+# Web API
+fastapi==0.168.1
+uvicorn==0.54.0
+prometheus_client
+
+# Config and models
+pydantic==2.14.4
+pydantic-settings==2.16.3
+python-dotenv==1.2.4
+
+# Cache and vector store
+redis==8.2.1
+chromadb==1.5.9
+
+# Agent and tracing
+langchain-core==1.8.4
+langchain-groq==1.2.1
+langgraph==1.2.24
+langsmith==0.16.0
+
+# Embeddings for semantic cache
+langchain-google-genai==4.5.3
+
+# Tests
+pytest==9.2.0
+httpx==0.28.1

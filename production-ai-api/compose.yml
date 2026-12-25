@@ -1,0 +1,126 @@
+services:
+
+  # -------------------------
+  # FastAPI application
+  # -------------------------
+  api:
+    image: asadullahshehbaz/agentic-ai-engineering-course-api:latest
+    container_name: production-ai-api
+    restart: unless-stopped
+
+    env_file:
+      - .env
+
+    environment:
+      REDIS_URL: redis://redis:6379/0
+      CHROMA_HOST: chroma
+      CHROMA_PORT: 8000
+
+    ports:
+      - "8000:8000"
+
+    depends_on:
+      redis:
+        condition: service_healthy
+      chroma:
+        condition: service_started
+
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+
+  # -------------------------
+  # Redis
+  # -------------------------
+  redis:
+    image: redis:8-alpine
+    container_name: production-redis
+    restart: unless-stopped
+
+    volumes:
+      - redis_data:/data
+
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+
+  # -------------------------
+  # ChromaDB
+  # -------------------------
+  chroma:
+    image: chromadb/chroma:latest
+    container_name: production-chroma
+    restart: unless-stopped
+
+    volumes:
+      - chroma_data:/chroma/chroma
+
+    command:
+      - run
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+      - --path
+      - /chroma/chroma
+
+
+  # -------------------------
+  # Prometheus
+  # -------------------------
+  prometheus:
+
+    image: prom/prometheus:latest
+    container_name: production-prometheus
+    restart: unless-stopped
+    profiles:
+     - monitoring
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+
+    ports:
+      - "127.0.0.1:9090:9090"
+
+    depends_on:
+      - api
+
+
+  # -------------------------
+  # Grafana
+  # -------------------------
+  grafana:
+    image: grafana/grafana:latest
+    container_name: production-grafana
+    restart: unless-stopped
+    profiles:
+     - monitoring
+    volumes:
+      - grafana_data:/var/lib/grafana
+
+    ports:
+      - "127.0.0.1:3000:3000"
+
+    depends_on:
+      - prometheus
+
+
+# Persistent storage for services.
+volumes:
+  redis_data:
+  chroma_data:
+  prometheus_data:
+  grafana_data:
+
+# docker compose --profile monitoring up -d
